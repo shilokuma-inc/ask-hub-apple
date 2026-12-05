@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// 設定。テーマと、スワイプの持ち手（iOS だけ）と、データ（状態リポジトリ・GitHub のトークン・この端末の鍵・通知、またはデモの場面）と、このアプリのバージョン
+/// 設定。テーマと、スワイプの持ち手（iOS だけ）と、データ（状態リポジトリ・GitHub のトークン・この端末の鍵・通知、またはデモの場面）と、このアプリのバージョンと著作権表示
 struct AppSettingsView: View {
     @AppStorage(ThemePreferences.themeKey) private var theme: AppTheme = .system
     @AppStorage(SwipePreferences.handKey) private var hand: Handedness = .right
@@ -65,11 +65,26 @@ struct AppSettingsView: View {
 
     private var aboutSection: some View {
         let info = AppVersionInfo()
-        return Section("このアプリについて") {
+        return Section {
             LabeledContent("バージョン", value: info.version)
                 .accessibilityIdentifier("settings.version")
             LabeledContent("ビルド", value: info.build)
                 .accessibilityIdentifier("settings.build")
+        } header: {
+            Text("このアプリについて")
+        } footer: {
+            copyrightFooter
+        }
+    }
+
+    /// 著作権表示。名義の行は訳さない（`AppCopyright`）
+    private var copyrightFooter: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(verbatim: AppCopyright.allRightsReserved)
+                .accessibilityIdentifier("settings.copyright")
+            Text(AppCopyright.description)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("settings.copyrightDescription")
         }
     }
 }
